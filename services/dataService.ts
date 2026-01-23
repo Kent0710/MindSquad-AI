@@ -26,7 +26,12 @@ export const dataService = {
          console.warn("Supabase error fetching project:", error);
          return null;
       }
-      return data as Project;
+      return {
+        id: data.id,
+        title: data.title,
+        description: data.description,
+        dueDate: data.due_date
+      } as Project;
     } else {
       const data = getLocalData();
       return data.projects[id] || null;
@@ -37,7 +42,12 @@ export const dataService = {
     if (supabase) {
       const { data, error } = await supabase.from('projects').select('*').order('created_at', { ascending: false });
       if (error) return [];
-      return data as Project[];
+      return data.map(p => ({
+        id: p.id,
+        title: p.title,
+        description: p.description,
+        dueDate: p.due_date
+      })) as Project[];
     } else {
       const data = getLocalData();
       return Object.values(data.projects);
@@ -66,7 +76,14 @@ export const dataService = {
     if (supabase) {
       const { data, error } = await supabase.from('members').select('*').eq('project_id', projectId);
       if (error) return [];
-      return data as Member[];
+      return data.map(m => ({
+        id: m.id,
+        name: m.name,
+        role: m.role,
+        skills: m.skills,
+        personality: m.personality,
+        avatarSeed: m.avatar_seed
+      })) as Member[];
     } else {
       const data = getLocalData();
       return data.members[projectId] || [];
@@ -100,7 +117,16 @@ export const dataService = {
     if (supabase) {
       const { data, error } = await supabase.from('tasks').select('*').eq('project_id', projectId);
       if (error) return [];
-      return data as Task[];
+      return data.map(t => ({
+        id: t.id,
+        title: t.title,
+        description: t.description,
+        status: t.status,
+        deadline: t.deadline,
+        assignedToId: t.assigned_to_id,
+        estimatedEffort: t.estimated_effort,
+        output: t.output
+      })) as Task[];
     } else {
       const data = getLocalData();
       return data.tasks[projectId] || [];

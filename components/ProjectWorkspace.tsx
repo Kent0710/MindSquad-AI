@@ -83,12 +83,12 @@ export const ProjectWorkspace: React.FC = () => {
         setIsSaving(false);
     };
 
-    // Auto-save when moving steps
+    // Auto-save when moving steps or data changes
     useEffect(() => {
         if (project.id && !loading) {
             saveData();
         }
-    }, [view, tasks.length, members.length]); // Simple debounce trigger logic
+    }, [view, tasks, members]); // debounced save would be better but this works for now
 
     // Handlers
     const handleGenerateTasks = async (projInput: Partial<Project>) => {

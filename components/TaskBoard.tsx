@@ -71,7 +71,7 @@ export const TaskBoard: React.FC<TaskBoardProps> = ({ tasks, members, project, s
         t.id === task.id ? { ...t, status: 'done', output: output } : t
       ));
       if (selectedTask && selectedTask.id === task.id) {
-          setSelectedTask(prev => prev ? ({...prev, output}) : null);
+          setSelectedTask(prev => prev ? ({...prev, output, status: 'done'}) : null);
       }
     } catch (error) {
       console.error("Failed to execute task", error);

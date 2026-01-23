@@ -11,10 +11,5 @@ export const generateId = (): string => {
 };
 
 export const getEnv = (key: string): string | undefined => {
-  try {
-    // @ts-ignore
-    return process.env[key];
-  } catch (e) {
-    return undefined;
-  }
+  return import.meta.env[key];
 };
