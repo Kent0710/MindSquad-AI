@@ -136,7 +136,7 @@ export const ProjectWorkspace: React.FC = () => {
         if (window.confirm("Are you sure you want to delete this project? This action cannot be undone.")) {
             try {
                 await dataService.deleteProject(project.id);
-                navigate("/");
+                navigate("/dashboard");
             } catch (error) {
                 console.error("Failed to delete project:", error);
                 alert("Failed to delete project. Please try again.");
@@ -178,7 +178,7 @@ export const ProjectWorkspace: React.FC = () => {
             <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8 pb-4 border-b border-stone-200">
                 <div className="flex items-center gap-3">
                     <button
-                        onClick={() => navigate("/")}
+                        onClick={() => navigate("/dashboard")}
                         className="text-stone-400 hover:text-stone-800 transition-colors text-sm font-medium"
                     >
                         &larr; Dashboard

@@ -90,7 +90,7 @@ export const ProjectInput: React.FC<ProjectInputProps> = ({ setProject, onGenera
       </div>
       
       <div className="text-center text-sm text-stone-400">
-        <p>Uses Gemini 2.0 Flash for reasoning and task distribution.</p>
+        <p>Uses Gemini for reasoning and task distribution.</p>
       </div>
     </div>
   );
