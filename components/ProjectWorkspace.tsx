@@ -130,9 +130,19 @@ export const ProjectWorkspace: React.FC = () => {
         setTimeout(() => setShareCopied(false), 2000);
     };
 
-    const deleteProject = () => {
-
-    }
+    const deleteProject = async () => {
+        if (!project.id) return;
+        
+        if (window.confirm("Are you sure you want to delete this project? This action cannot be undone.")) {
+            try {
+                await dataService.deleteProject(project.id);
+                navigate("/");
+            } catch (error) {
+                console.error("Failed to delete project:", error);
+                alert("Failed to delete project. Please try again.");
+            }
+        }
+    };
 
     const NavStep = ({
         active,
@@ -198,7 +208,7 @@ export const ProjectWorkspace: React.FC = () => {
                         {shareCopied ? "Copied Link" : "Share"}
                     </button>
                     <button 
-
+                        onClick={deleteProject}
                       className="flex items-center gap-2 px-3 py-1.5 bg-white border border-stone-200 rounded-lg text-sm font-medium text-stone-600 hover:bg-stone-50 transition-all shadow-sm"
                     >
                         <Trash className="w-4 h-4" /> Delete

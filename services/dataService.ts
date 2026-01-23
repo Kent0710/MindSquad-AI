@@ -69,7 +69,21 @@ export const dataService = {
     }
   },
 
-  
+  async deleteProject(id: string): Promise<void> {
+    if (supabase) {
+      const { error } = await supabase.from('projects').delete().eq('id', id);
+      if (error) {
+        console.error("Error deleting project:", error);
+        throw error;
+      }
+    } else {
+      const data = getLocalData();
+      delete data.projects[id];
+      delete data.members[id];
+      delete data.tasks[id];
+      saveLocalData(data);
+    }
+  },
 
   // --- Members ---
   async getMembers(projectId: string): Promise<Member[]> {
