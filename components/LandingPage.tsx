@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { supabase } from "../lib/supabase";
 import {
     Sparkles,
     Users,
@@ -14,6 +15,21 @@ import {
 
 export const LandingPage: React.FC = () => {
     const navigate = useNavigate();
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+    useEffect(() => {
+        supabase?.auth.getSession().then(({ data: { session } }) => {
+            setIsLoggedIn(!!session);
+        });
+    }, []);
+
+    const handleCTA = () => {
+        if (isLoggedIn) {
+            navigate("/dashboard");
+        } else {
+            navigate("/login");
+        }
+    };
 
     return (
         <div className="min-h-screen bg-[#f7f7f5] text-stone-900 font-sans selection:bg-stone-200">
@@ -24,10 +40,10 @@ export const LandingPage: React.FC = () => {
                     <span>MindSquad AI</span>
                 </div>
                 <button
-                    onClick={() => navigate("/dashboard")}
+                    onClick={handleCTA}
                     className="bg-stone-900 text-white px-6 py-2 rounded-full font-medium hover:bg-stone-800 transition-colors flex items-center gap-2"
                 >
-                    Launch App <ArrowRight className="w-4 h-4" />
+                    {isLoggedIn ? "Dashboard" : "Sign In"} <ArrowRight className="w-4 h-4" />
                 </button>
             </nav>
 
@@ -50,10 +66,10 @@ export const LandingPage: React.FC = () => {
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <button
-                            onClick={() => navigate("/dashboard")}
+                            onClick={handleCTA}
                             className="bg-stone-900 text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-stone-800 transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-stone-200 flex items-center justify-center gap-2"
                         >
-                            Get Started for Free{" "}
+                            {isLoggedIn ? "Go to Dashboard" : "Get Started for Free"}{" "}
                             <ArrowRight className="w-5 h-5" />
                         </button>
                     </div>

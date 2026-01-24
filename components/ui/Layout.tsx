@@ -1,9 +1,17 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BrainCircuit } from 'lucide-react';
+import { BrainCircuit, LogOut } from 'lucide-react';
+import { supabase } from '../../lib/supabase';
 
 export const Layout: React.FC<{ children: React.ReactNode; title?: string }> = ({ children, title }) => {
   const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    if (supabase) {
+      await supabase.auth.signOut();
+      navigate('/');
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#f7f7f5] text-stone-900 font-sans selection:bg-stone-200">
@@ -16,9 +24,19 @@ export const Layout: React.FC<{ children: React.ReactNode; title?: string }> = (
             <BrainCircuit className="w-6 h-6 text-stone-900" />
             <span>MindSquad AI</span>
           </div>
-          {title && (
-            <h1 className="text-sm font-semibold uppercase tracking-widest text-stone-400">{title}</h1>
-          )}
+          <div className="flex items-center gap-6">
+            {title && (
+              <h1 className="text-sm font-semibold uppercase tracking-widest text-stone-400">{title}</h1>
+            )}
+            <button 
+              onClick={handleLogout}
+              className="flex items-center gap-2 text-stone-400 hover:text-stone-900 transition-colors text-sm font-medium"
+              title="Sign Out"
+            >
+              <LogOut className="w-4 h-4" />
+              <span className="hidden sm:inline">Sign Out</span>
+            </button>
+          </div>
         </header>
         <main>{children}</main>
       </div>
