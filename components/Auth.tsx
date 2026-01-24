@@ -15,7 +15,7 @@ export const Auth: React.FC<AuthProps> = ({ onSuccess }) => {
   const [isSignUp, setIsSignUp] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY!; // Fallback to testing key if not provided
+  const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || '0x4AAAAAAAV_U-_qO16S-R7L'; // Fallback to testing key if not provided
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -114,6 +114,20 @@ export const Auth: React.FC<AuthProps> = ({ onSuccess }) => {
                 />
               </div>
             </div>
+
+            {isSignUp && (
+              <div className="flex justify-center py-2 min-h-[65px]">
+                <Turnstile 
+                  siteKey={SITE_KEY} 
+                  onSuccess={(token) => {
+                    console.log('Captcha Success:', token);
+                    setCaptchaToken(token);
+                  }}
+                  onExpire={() => setCaptchaToken(null)}
+                  onError={() => setError('Captcha verification failed. Please try again.')}
+                />
+              </div>
+            )}
 
             <button
               type="submit"
